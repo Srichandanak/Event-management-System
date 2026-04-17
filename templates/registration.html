@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --accent: #c8f04e;
+            --text: #f5f5f0;
+            --muted: #888;
+            --danger: #ff4d6d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .reg-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px 44px;
+            max-width: 540px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .reg-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #4ef0c8);
+        }
+        h2 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.8px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 32px; }
+        label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.93rem;
+            margin-bottom: 18px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--accent); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-row .field { margin-bottom: 0; }
+        .form-row input { margin-bottom: 0; }
+        .form-group { margin-bottom: 18px; }
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        button[type="submit"] {
+            flex: 1;
+            padding: 12px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.93rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button[type="submit"]:hover { opacity: 0.85; }
+        button[type="reset"] {
+            padding: 12px 20px;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.93rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button[type="reset"]:hover { color: var(--text); border-color: #555; }
+        #error-message {
+            background: rgba(255,77,109,0.08);
+            border-left: 3px solid var(--danger);
+            color: var(--danger);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+        #success-message {
+            background: rgba(200,240,78,0.08);
+            border-left: 3px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+            .reg-card { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reg-card">
+        <h2>New Registration</h2>
+        <p class="sub">Create your account to get started.</p>
+
+        <form id="registrationForm" method="POST" action="/registration">
+            <div id="error-message"></div>
+            <div id="success-message">Registration Successful! Redirecting...</div>
+
+            <div class="form-row">
+                <div class="form-group field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group field">
+                    <label for="mobile">Mobile No.</label>
+                    <input type="text" id="mobile" name="mobile" placeholder="10-digit number" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create password" required>
+                </div>
+                <div class="form-group field">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" placeholder="Re-enter password" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group field">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group field">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="Your city" required>
+                </div>
+                <div class="form-group field">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" placeholder="Your state" required>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit">Create Account →</button>
+                <button type="reset">Clear</button>
+            </div>
+        </form>
+
+        <script>
+            function handleSubmit(event) {
+                event.preventDefault();
+                const password = document.getElementById("password").value;
+                const confirmPassword = document.getElementById("confirm_password").value;
+                const errorMessage = document.getElementById("error-message");
+                const successMessage = document.getElementById("success-message");
+                errorMessage.style.display = "none";
+                successMessage.style.display = "none";
+                if (password !== confirmPassword) {
+                    errorMessage.textContent = "Passwords do not match!";
+                    errorMessage.style.display = "block";
+                    return false;
+                }
+                setTimeout(() => {
+                    successMessage.style.display = "block";
+                    setTimeout(() => {
+                        document.getElementById("registrationForm").reset();
+                        successMessage.style.display = "none";
+                    }, 2000);
+                }, 1000);
+                return true;
+            }
+            document.getElementById("registrationForm").addEventListener("submit", handleSubmit);
+            document.getElementById("registrationForm").addEventListener("reset", function() {
+                document.getElementById("success-message").style.display = "none";
+                document.getElementById("error-message").textContent = "";
+                document.getElementById("error-message").style.display = "none";
+            });
+        </script>
+    </div>
+</body>
+</html>

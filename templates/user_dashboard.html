@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --accent: #c8f04e;
+            --accent2: #4ef0c8;
+            --text: #f5f5f0;
+            --muted: #888;
+            --danger: #ff4d6d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header {
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(13,13,13,0.95);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-brand {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(78,240,200,0.1);
+            border: 1px solid rgba(78,240,200,0.25);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--accent2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 52px 32px;
+        }
+        .dash-header {
+            margin-bottom: 52px;
+        }
+        .dash-header h1 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -1.5px;
+            margin-bottom: 10px;
+        }
+        .dash-header h1 em {
+            font-style: normal;
+            color: var(--accent2);
+        }
+        .dash-header p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .dash-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .dash-card:hover {
+            border-color: #3a3a3a;
+            transform: translateY(-3px);
+        }
+        .dash-card.featured { border-color: rgba(78,240,200,0.2); }
+        .dash-card.featured:hover { border-color: var(--accent2); }
+        .dash-card.danger-card:hover { border-color: var(--danger); }
+        .card-icon { font-size: 1.8rem; }
+        .card-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1;
+        }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--accent2);
+            color: var(--bg);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            align-self: flex-start;
+        }
+        .card-link:hover { opacity: 0.85; }
+        .card-link.ghost {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .card-link.ghost:hover {
+            border-color: var(--accent2);
+            color: var(--accent2);
+            background: rgba(78,240,200,0.05);
+        }
+        .card-link.danger {
+            background: rgba(255,77,109,0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255,77,109,0.2);
+        }
+        .card-link.danger:hover { background: var(--danger); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="header-brand">eventmgmt</span>
+        <span class="header-badge">My Dashboard</span>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="dash-header">
+            <h1>Your <em>Dashboard</em></h1>
+            <p>Welcome back! 👋 Choose an activity below to get started.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="dash-card">
+                <div class="card-icon">🎉</div>
+                <div class="card-title">Event Details</div>
+                <div class="card-desc">Curious about what's coming up? Explore all the exciting events and register your own.</div>
+                <a href="{{ url_for('event_details') }}" class="card-link ghost">Event Details →</a>
+            </div>
+
+            <div class="dash-card featured">
+                <div class="card-icon">🎟️</div>
+                <div class="card-title">Ticket Booking</div>
+                <div class="card-desc">Ready to grab your seat? Book tickets for your favourite events in just a few seconds.</div>
+                <a href="{{ url_for('ticket_booking1') }}" class="card-link">Book Tickets →</a>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-icon">🏛️</div>
+                <div class="card-title">Halls</div>
+                <div class="card-desc">Need a venue? Check out all available halls, their facilities, and upcoming schedules.</div>
+                <a href="{{ url_for('halls') }}" class="card-link ghost">Browse Halls →</a>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-icon">🔔</div>
+                <div class="card-title">Notifications</div>
+                <div class="card-desc">Stay in the loop — don't miss important updates, alerts, and reminders.</div>
+                <a href="{{ url_for('notifications') }}" class="card-link ghost">View Notifications →</a>
+            </div>
+
+            <div class="dash-card danger-card">
+                <div class="card-icon">🚪</div>
+                <div class="card-title">Log Out</div>
+                <div class="card-desc">Done for the day? Make sure to log out securely. See you next time!</div>
+                <a href="{{ url_for('logout') }}" class="card-link danger">Log Out →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

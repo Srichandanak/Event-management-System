@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .page-header h1 { font-size: 2rem; }
+
+    .notif-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 32px;
+    }
+    .notif-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+    }
+    .notif-item:last-child { border-bottom: none; }
+    .notif-item:hover { background: var(--surface2); }
+    .notif-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 6px;
+    }
+    .notif-content { flex: 1; }
+    .notif-message {
+        font-size: 0.92rem;
+        color: var(--text);
+        margin-bottom: 4px;
+        line-height: 1.5;
+    }
+    .notif-meta {
+        display: flex;
+        gap: 16px;
+        font-size: 0.76rem;
+        color: var(--muted);
+    }
+    .notif-event {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(200,240,78,0.08);
+        border: 1px solid rgba(200,240,78,0.15);
+        border-radius: 4px;
+        padding: 1px 7px;
+        font-size: 0.73rem;
+        color: var(--accent);
+    }
+    .empty-state {
+        padding: 60px 32px;
+        text-align: center;
+    }
+    .empty-state p { color: var(--muted); font-size: 0.95rem; }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 16px; }
+</style>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="page-header">
+    <div>
+        <h1>Notifications</h1>
+        <p style="margin-top:4px;">Stay up to date with your event updates and reminders.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="window.history.back()">← Back</button>
+</div>
+
+{% if notifications %}
+<div class="notif-list">
+    {% for notification in notifications %}
+    <div class="notif-item">
+        <div class="notif-dot"></div>
+        <div class="notif-content">
+            <div class="notif-message">{{ notification.message }}</div>
+            <div class="notif-meta">
+                <span class="notif-event">📅 {{ notification.event_name }}</span>
+                <span>{{ notification.timestamp }}</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="notif-list">
+    <div class="empty-state">
+        <div class="empty-icon">🔔</div>
+        <p>No notifications yet. You're all caught up!</p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

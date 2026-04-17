@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<style>
+    .ed-layout {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    .ed-header {
+        margin-bottom: 40px;
+    }
+    .ed-header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+    .form-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 32px;
+    }
+    .form-box::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .form-section-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 20px; }
+    textarea {
+        width: 100%;
+        padding: 11px 14px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-family: 'Cabinet Grotesk', sans-serif;
+        font-size: 0.93rem;
+        transition: border-color 0.2s;
+        margin-bottom: 16px;
+        outline: none;
+        resize: vertical;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .date-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .form-actions .btn {
+        padding: 12px 28px;
+    }
+    .info-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-top: 32px;
+    }
+    .info-block h2 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+    @media (max-width: 540px) {
+        .date-row { grid-template-columns: 1fr; }
+        .form-box { padding: 28px 22px; }
+    }
+</style>
+
+<div class="ed-layout">
+    <div class="ed-header">
+        <h1>Event Details</h1>
+        <p>Register a new event — fill in the details below and we'll take care of the rest.</p>
+    </div>
+
+    <div class="form-box">
+        <div class="form-section-title">Event Information</div>
+        <form method="POST">
+            <div class="form-group">
+                <label for="event_name">Event Name</label>
+                <input type="text" name="event_name" placeholder="Enter the name of the event" required>
+            </div>
+
+            <div class="form-group">
+                <label for="organizer_name">Organizer Username</label>
+                <input type="text" name="organizer_name" placeholder="Your login ID / username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input type="text" name="address" placeholder="Your current address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event_description">Event Description</label>
+                <textarea name="event_description" rows="4" placeholder="Any specific details about the event..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Event Location</label>
+                <input type="text" name="location" placeholder="Where should the event be held?" required>
+            </div>
+
+            <div class="date-row">
+                <div class="form-group">
+                    <label for="start_time">Start Date</label>
+                    <input type="date" name="start_time" required>
+                </div>
+                <div class="form-group">
+                    <label for="end_time">End Date</label>
+                    <input type="date" name="end_time" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="event_type">Event Type</label>
+                <select name="event_type">
+                    <option value="">Select Event Type</option>
+                    <option value="Conference">Conference</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Birth Day">Birthday</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Ceremony">Ceremony</option>
+                    <option value="Party">Party</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Register Event →</button>
+                <a href="{{ url_for('user_dashboard') }}" class="btn btn-ghost">← Back</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="info-block">
+        <h2>Tailored solutions for every event</h2>
+        <p>No matter the size or type of event, our system is designed to meet your needs and exceed your expectations.</p>
+    </div>
+</div>
+{% endblock %}

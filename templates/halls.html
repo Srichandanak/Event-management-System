@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --accent: #c8f04e;
+            --accent2: #4ef0c8;
+            --text: #f5f5f0;
+            --muted: #888;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header {
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(13,13,13,0.97);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-brand { font-family: 'Clash Display', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+        .header-back {
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .header-back:hover { color: var(--text); border-color: #444; }
+
+        .page-wrapper { max-width: 1100px; margin: 0 auto; padding: 52px 32px; }
+        .page-header { margin-bottom: 48px; }
+        .page-header h1 { font-family: 'Clash Display', sans-serif; font-size: 2.4rem; font-weight: 600; letter-spacing: -1.5px; margin-bottom: 10px; }
+        .page-header h1 em { font-style: normal; color: var(--accent2); }
+
+        /* Hall cards */
+        .halls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+        .hall-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .hall-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+        .hall-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.8;
+        }
+        .hall-card-body { padding: 18px; }
+        .hall-card-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .hall-card p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 2px 0;
+        }
+        .hall-card p strong { color: var(--accent2); }
+
+        /* Form */
+        .form-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .form-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .form-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+        .form-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 13px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        select option { background: var(--surface2); }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .check-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            font-size: 0.83rem;
+            color: var(--muted);
+        }
+        .check-chip input[type="checkbox"],
+        .check-chip input[type="radio"] {
+            width: auto;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--accent);
+        }
+        .check-chip:has(input:checked) {
+            border-color: var(--accent);
+            background: rgba(200,240,78,0.07);
+            color: var(--accent);
+        }
+
+        .form-group-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .form-full-span { grid-column: 1 / -1; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { color: var(--text); border-color: #444; background: transparent; }
+        .form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+        @media (max-width: 900px) { .halls-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 640px) {
+            .halls-grid { grid-template-columns: 1fr; }
+            .form-wrap { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="header-brand">eventmgmt</span>
+        <a href="javascript:window.history.back()" class="header-back">← Back</a>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>Select Your <em>Venue</em></h1>
+            <p style="color:var(--muted); font-size:0.95rem;">Choose from our available halls and specify your requirements below.</p>
+        </div>
+
+        <!-- Hall Previews -->
+        <div class="halls-grid">
+            <div class="hall-card">
+                <img src="https://cdn.pixabay.com/photo/2016/02/01/18/27/wedding-table-1174141_640.jpg" alt="Grand Ballroom">
+                <div class="hall-card-body">
+                    <div class="hall-card-title">Grand Ballroom</div>
+                    <p><strong>500</strong> people capacity</p>
+                    <p>Ideal for weddings and conferences</p>
+                </div>
+            </div>
+            <div class="hall-card">
+                <img src="https://plus.unsplash.com/premium_photo-1680807988328-7ba28ad24d9f?w=500&auto=format&fit=crop&q=60" alt="Conference Room">
+                <div class="hall-card-body">
+                    <div class="hall-card-title">Modern Conference Room</div>
+                    <p><strong>150</strong> people capacity</p>
+                    <p>Perfect for corporate events</p>
+                </div>
+            </div>
+            <div class="hall-card">
+                <img src="https://plus.unsplash.com/premium_photo-1679547202918-bf37285d3caf?w=500&auto=format&fit=crop&q=60" alt="Artistic Studio">
+                <div class="hall-card-body">
+                    <div class="hall-card-title">Artistic Studio</div>
+                    <p><strong>50</strong> people capacity</p>
+                    <p>Best for workshops and creative sessions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <form method="POST" action="{{ url_for('halls') }}">
+            <div class="form-wrap">
+                <div class="form-box">
+                    <div class="form-section-title">Venue & Capacity</div>
+                    <label>Select Hall</label>
+                    <select id="hall" name="hall" required>
+                        <option value="">— Choose a Hall —</option>
+                        <option value="grand_ballroom">Grand Ballroom</option>
+                        <option value="conference_room">Modern Conference Room</option>
+                        <option value="artistic_studio">Artistic Studio</option>
+                    </select>
+
+                    <label>Number of Attendees</label>
+                    <input type="number" id="attendees" name="attendees" min="1" max="500" required placeholder="1–500">
+
+                    <label class="form-group-label">Food Requirements</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="radio" name="food" value="vegetarian" required> Vegetarian</label>
+                        <label class="check-chip"><input type="radio" name="food" value="non_vegetarian"> Non-Vegetarian</label>
+                        <label class="check-chip"><input type="radio" name="food" value="both"> Both</label>
+                    </div>
+
+                    <label class="form-group-label">Parking</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="parking" value="valet"> Valet Parking</label>
+                    </div>
+                </div>
+
+                <div class="form-box">
+                    <div class="form-section-title">Technical & Setup</div>
+
+                    <label class="form-group-label">Technical Requirements</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="tech[]" value="projector"> Projector</label>
+                        <label class="check-chip"><input type="checkbox" name="tech[]" value="microphone"> Microphone</label>
+                        <label class="check-chip"><input type="checkbox" name="tech[]" value="speaker_system"> Speaker System</label>
+                    </div>
+
+                    <label class="form-group-label">Setup Requirements</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="setup[]" value="stage"> Stage</label>
+                        <label class="check-chip"><input type="checkbox" name="setup[]" value="lighting"> Lighting</label>
+                        <label class="check-chip"><input type="checkbox" name="setup[]" value="decor"> Decor</label>
+                        <label class="check-chip"><input type="checkbox" name="setup[]" value="backdrop"> Custom Backdrop</label>
+                    </div>
+
+                    <label class="form-group-label">Audio/Visual Requirements</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="av[]" value="led_screen"> LED Screens</label>
+                        <label class="check-chip"><input type="checkbox" name="av[]" value="live_stream"> Live Streaming</label>
+                    </div>
+
+                    <label>Artistic Requirements</label>
+                    <textarea id="artistic" name="artistic" rows="3" placeholder="Describe any artistic or decoration requests..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:24px;">
+                <button type="submit" class="btn">Submit Details →</button>
+                <button type="button" class="btn btn-ghost" onclick="window.history.back()">← Back</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

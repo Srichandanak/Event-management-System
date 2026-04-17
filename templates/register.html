@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<style>
+    .reg-layout {
+        max-width: 660px;
+        margin: 0 auto;
+        padding-top: 20px;
+    }
+    .reg-header {
+        margin-bottom: 40px;
+    }
+    .reg-header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+    .benefits-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 36px;
+    }
+    .benefit-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+    .benefit-chip::before {
+        content: '✓';
+        color: var(--accent);
+        font-weight: 700;
+    }
+    .reg-form-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    .reg-form-box::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .strength-message {
+        display: block;
+        font-size: 0.73rem;
+        font-weight: 700;
+        margin-top: -12px;
+        margin-bottom: 4px;
+    }
+    .submit-row {
+        margin-top: 12px;
+    }
+    .submit-row .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px;
+        font-size: 0.95rem;
+    }
+    @media (max-width: 540px) {
+        .form-row { grid-template-columns: 1fr; }
+        .reg-form-box { padding: 28px 22px; }
+    }
+</style>
+
+<div class="reg-layout">
+    <div class="reg-header">
+        <h1>Create your account</h1>
+        <p style="margin-bottom: 20px;">Join thousands of event organizers on our platform.</p>
+        <div class="benefits-strip">
+            <span class="benefit-chip">Customizable Planning</span>
+            <span class="benefit-chip">Easy Ticketing</span>
+            <span class="benefit-chip">Marketing Tools</span>
+            <span class="benefit-chip">Analytics</span>
+            <span class="benefit-chip">Audience Engagement</span>
+        </div>
+    </div>
+
+    <div class="reg-form-box">
+        <form method="POST" class="registration-form" onsubmit="return validateForm()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="text" name="mobile" id="mobile" placeholder="10-digit number" required>
+                    <small id="mobile-error" class="strength-message"></small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Create a strong password" required>
+                    <small id="password-strength" class="strength-message"></small>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" name="dob" id="dob" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" placeholder="your@email.com" required>
+                <small id="email-error" class="strength-message"></small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" name="city" id="city" placeholder="Your city" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" name="state" id="state" placeholder="Your state" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account Role</label>
+                <select name="role" id="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit" class="btn">Create Account →</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function validatePasswordStrength(password) {
+    let s = 0;
+    if (password.length >= 8) s++;
+    if (/[A-Z]/.test(password)) s++;
+    if (/[0-9]/.test(password)) s++;
+    if (/[@$!%*?&]/.test(password)) s++;
+    return s;
+}
+window.onload = function () {
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailError = document.getElementById('email-error');
+    const passwordStrength = document.getElementById('password-strength');
+    const mobileInput = document.getElementById('mobile');
+    mobileInput.addEventListener('input', validateMobileNumber);
+    emailInput.addEventListener('input', function () {
+        if (!validateEmail(emailInput.value)) {
+            emailError.textContent = 'Invalid email format.';
+            emailError.style.color = '#ff4d6d';
+        } else { emailError.textContent = ''; }
+    });
+    passwordInput.addEventListener('input', function () {
+        const s = validatePasswordStrength(passwordInput.value);
+        const labels = ['','Weak','Moderate','Strong','Strong'];
+        const colors = ['','#ff4d6d','#f59e0b','#c8f04e','#c8f04e'];
+        passwordStrength.textContent = labels[s] || '';
+        passwordStrength.style.color = colors[s] || '';
+    });
+};
+function validateMobileNumber() {
+    const v = document.getElementById("mobile").value;
+    const err = document.getElementById("mobile-error");
+    if (/^[6-9]\d{9}$/.test(v)) { err.textContent = ''; return true; }
+    err.textContent = 'Enter a valid 10-digit number starting with 6–9.';
+    err.style.color = '#ff4d6d';
+    return false;
+}
+function validateForm() { return validateMobileNumber(); }
+</script>
+{% endblock %}

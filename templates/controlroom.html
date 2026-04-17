@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --accent: #c8f04e;
+            --accent2: #4ef0c8;
+            --text: #f5f5f0;
+            --muted: #888;
+            --danger: #ff4d6d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header {
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(13,13,13,0.97);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-brand { font-family: 'Clash Display', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+        .header-back {
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .header-back:hover { color: var(--text); border-color: #444; }
+
+        .page-wrapper { max-width: 1100px; margin: 0 auto; padding: 48px 32px; }
+        .page-header { margin-bottom: 40px; }
+        .page-header h1 { font-family: 'Clash Display', sans-serif; font-size: 2.2rem; font-weight: 600; letter-spacing: -1px; margin-bottom: 8px; }
+
+        /* Section headers */
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            margin-top: 48px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-label:first-of-type { margin-top: 0; }
+
+        /* Tables */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        thead th {
+            text-align: left;
+            padding: 11px 16px;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+        tbody td {
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: var(--surface2); }
+
+        /* Forms */
+        .form-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .form-box h3 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            text-transform: none;
+            letter-spacing: 0;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        select option { background: var(--surface2); }
+        .form-actions { display: flex; gap: 10px; justify-content: flex-start; margin-top: 8px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { color: var(--text); border-color: #555; background: transparent; }
+        .btn-blue {
+            background: #4e8ef0;
+            color: #fff;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="header-brand">eventmgmt</span>
+        <a href="{{ url_for('admin_dashboard') }}" class="header-back">← Dashboard</a>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>Control Room</h1>
+            <p style="color:var(--muted); font-size:0.92rem;">Manage communications, monitor customers, halls, and bookings.</p>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="section-label">Customers</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td style="color:var(--muted);">{{ customer.id }}</td>
+                        <td><strong>{{ customer.name }}</strong></td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>{{ customer.address }}</td>
+                        <td style="color:var(--muted); font-size:0.8rem;">{{ customer.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Communication Forms -->
+        <div class="section-label">Communications</div>
+        <div class="grid-2">
+            <div class="form-box">
+                <h3>🔔 Send Reminder</h3>
+                <form action="{{ url_for('send_reminder') }}" method="POST">
+                    <label for="id">Select Customer</label>
+                    <select name="id" id="id" required>
+                        {% for customer in customers %}
+                        <option value="{{ customer['id'] }}">{{ customer['name'] }} ({{ customer['email'] }})</option>
+                        {% endfor %}
+                    </select>
+                    <label for="message">Message</label>
+                    <textarea name="message" id="message" rows="4" required placeholder="Type your reminder message..."></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Send Reminder</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-box">
+                <h3>✉️ Send Email</h3>
+                <form action="{{ url_for('send_email') }}" method="POST">
+                    <label for="email_subject">Subject</label>
+                    <textarea name="subject" id="email_message" rows="2" required placeholder="Email subject..."></textarea>
+                    <label for="email_customer">Select Customer</label>
+                    <select name="customer_id" id="email_customer" required>
+                        {% for customer in customers %}
+                        <option value="{{ customer['id'] }}">{{ customer['name'] }} ({{ customer['email'] }})</option>
+                        {% endfor %}
+                    </select>
+                    <label for="recipient">Recipient Email</label>
+                    <textarea name="recipient" id="recipient" rows="1" required placeholder="recipient@email.com"></textarea>
+                    <label for="email_message">Message</label>
+                    <textarea name="body" id="email_message_body" rows="4" required placeholder="Email body..."></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-blue">Send Email</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Halls Table -->
+        <div class="section-label">Halls</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hall</th>
+                        <th>Attendees</th>
+                        <th>Food</th>
+                        <th>Tech</th>
+                        <th>Setup</th>
+                        <th>AV</th>
+                        <th>Parking</th>
+                        <th>Artistic</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hall in halls %}
+                    <tr>
+                        <td style="color:var(--muted);">{{ hall.id }}</td>
+                        <td><strong>{{ hall.hall }}</strong></td>
+                        <td>{{ hall.attendees }}</td>
+                        <td>{{ hall.food }}</td>
+                        <td>{{ hall.tech }}</td>
+                        <td>{{ hall.setup }}</td>
+                        <td>{{ hall.av }}</td>
+                        <td>{{ hall.parking }}</td>
+                        <td>{{ hall.artistic }}</td>
+                        <td style="color:var(--muted); font-size:0.8rem;">{{ hall.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="section-label">Ticket Bookings</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Event Name</th>
+                        <th>Quantity</th>
+                        <th>Customer</th>
+                        <th>Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td style="color:var(--muted);">{{ ticket.id }}</td>
+                        <td><strong>{{ ticket.ticket_name }}</strong></td>
+                        <td>{{ ticket.quantity }}</td>
+                        <td>{{ ticket.customer_name }}</td>
+                        <td>{{ ticket.ticket_class }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

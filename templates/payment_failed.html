@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #e8ff47;
+    --text: #f0f0f5;
+    --muted: #8888aa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .fail-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .fail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fail-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+  }
+
+  .x-mark {
+    width: 72px;
+    height: 72px;
+    background: rgba(239,68,68,0.1);
+    border: 2px solid rgba(239,68,68,0.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 2rem;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #f87171;
+  }
+
+  .sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .reason-box {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 0.88rem;
+    color: #fca5a5;
+    text-align: left;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn:hover { opacity: 0.85; transform: scale(0.98); }
+
+  .btn-retry {
+    background: var(--accent);
+    color: #0a0a0f;
+  }
+
+  .btn-dash {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-dash:hover { color: var(--text); }
+</style>
+
+<div class="fail-page">
+  <div class="fail-card">
+    <div class="x-mark">✕</div>
+    <h1>Payment Failed</h1>
+    <p class="sub">Something went wrong during the payment process. No amount has been deducted. You can try again safely.</p>
+
+    {% if error %}
+    <div class="reason-box">⚠ {{ error }}</div>
+    {% endif %}
+
+    <div class="actions">
+      <a href="{{ url_for('ticket_booking1') }}" class="btn btn-retry">Try Again</a>
+      <a href="{{ url_for('user_dashboard') }}" class="btn btn-dash">Dashboard</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

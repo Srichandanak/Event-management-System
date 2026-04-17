@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .hero {
+        padding: 80px 0 60px;
+        position: relative;
+    }
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(200,240,78,0.08);
+        border: 1px solid rgba(200,240,78,0.2);
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+        content: '';
+        width: 6px; height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+    }
+    .hero h1 {
+        font-size: 3.8rem;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+        max-width: 680px;
+    }
+    .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+    }
+    .hero p {
+        font-size: 1.05rem;
+        max-width: 520px;
+        margin-bottom: 36px;
+        line-height: 1.7;
+    }
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .hero-img {
+        margin: 60px 0;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        max-height: 380px;
+    }
+    .hero-img img {
+        width: 100%;
+        max-height: 380px;
+        object-fit: cover;
+        display: block;
+        opacity: 0.85;
+    }
+    .section-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        margin-bottom: 32px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+        margin-bottom: 60px;
+    }
+    .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+    }
+    .feature-icon {
+        font-size: 1.6rem;
+        margin-bottom: 14px;
+    }
+    .feature-card h3 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        text-transform: none;
+        letter-spacing: 0;
+        margin-bottom: 8px;
+    }
+    .feature-card p {
+        font-size: 0.84rem;
+        line-height: 1.6;
+    }
+    .ticket-img {
+        border-radius: 12px;
+        max-width: 320px;
+        opacity: 0.7;
+        border: 1px solid var(--border);
+    }
+</style>
+
+<div class="hero">
+    <div class="hero-eyebrow">Event Management System</div>
+    <h1>Plan. Manage.<br><em>Execute</em> flawlessly.</h1>
+    <p>Your ultimate solution for seamless event planning — from corporate conferences to intimate celebrations, all in one place.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('register') }}" class="btn">Get Started →</a>
+        <a href="{{ url_for('login') }}" class="btn btn-ghost">Sign In</a>
+    </div>
+</div>
+
+<img src="https://static.vecteezy.com/system/resources/previews/026/994/668/non_2x/event-management-wedding-planner-professional-organizer-manager-planning-event-conference-or-party-schedule-modern-flat-cartoon-style-illustration-on-white-background-vector.jpg"
+     style="display:block; border-radius:16px; border:1px solid var(--border); width:100%; max-height:340px; object-fit:cover; margin-bottom:60px; opacity:0.8;">
+
+<p class="section-label">Platform Features</p>
+<h2>Everything you need, nothing you don't</h2>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">🎟️</div>
+        <h3>Easy Registration & Ticketing</h3>
+        <p>Streamlined attendee registration with secure online ticket management.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🏛️</div>
+        <h3>Venue Management</h3>
+        <p>Browse and book halls with detailed capacity and facilities information.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Real-time Analytics</h3>
+        <p>Data-driven insights and reporting to help you make smarter decisions.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Attendee Engagement</h3>
+        <p>Keep your audience engaged with notifications, reminders, and updates.</p>
+    </div>
+</div>
+
+<img src="https://www.rapidoform.com/be/images/blog/inspiration/event-registration-software-tools.png"
+     style="display:block; border-radius:12px; border:1px solid var(--border); max-width:600px; margin:0 auto 48px; opacity:0.75;">
+
+{% endblock %}
